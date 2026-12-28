@@ -2,6 +2,13 @@
 
 個人財富管理工具：桌面版（PyQt6）+ 網頁版 PWA（`docs/`，純 HTML/JS，GitHub Pages），資料經 Supabase 雲端同步，含股價報價（Yahoo，經 `worker/` Cloudflare Worker）、貸款、固定收支、持股損益。**財務資料敏感。**
 
+## 開工 / 收工（兩台電腦輪流開發，靠 git 交接）
+兩台電腦的 Claude 看不到對方的對話與本機記憶，**只有推上 GitHub 的內容對方才知道**。
+- 開工：先 `git fetch`，工作目錄乾淨且落後就 `git pull --ff-only`，再看最近的 commit 與 `DEVDOC.md` 的「目前進度」（沒有這節就新增）。
+- 收工：把做到哪、下一步、使用者的決定、試過失敗的做法寫進 `DEVDOC.md` 的「目前進度」（沒有這節就新增），跟程式一起 commit；還沒推送的要告訴使用者「另一台看不到」。
+- 兩邊改到不一樣（分岔）或有來路不明的未提交改動：先問使用者，不要自己覆蓋、丟棄或 force push。
+- 這個 repo 是公開的：不寫使用者的個人資料，也不寫公司或其他私人專案名稱。
+
 ## 怎麼跑
 - 一律用專案 `.venv`（`setup_env.bat` 以 `py -3.14` 建立，照釘死的 `requirements.txt` 安裝）。
 - 桌面版：`.venv\Scripts\python.exe main.py`（雲端設定檔 `wm_cloud.json` 放在 `%APPDATA%\WealthMatrix\`，不在 repo）。
